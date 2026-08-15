@@ -1,0 +1,46 @@
+seeds:
+  path: data/seed_data.jsonl
+  limit: 967
+  random_seed: 42
+
+models:
+  teacher: local:Qwen/Qwen3.5-397B-A17B-FP8
+  generator: local:Qwen/Qwen3.5-397B-A17B-FP8
+  judge: local:Qwen/Qwen3.5-397B-A17B-FP8
+
+constraints:
+  min_per_seed: 1
+  max_per_seed: 5
+  chains_per_seed: 3
+  temperature: 0.7
+  categories: [Content_open, Content_language, Situation_suggest, Situation_role, Style]
+
+flip:
+  temperature: 0.3
+
+generation:
+  k: 5
+  temperature: 0.8
+  max_tokens: 4096
+
+judge:
+  temperature: 0.0
+  n_votes: 1
+  min_length_ratio: 0.67
+  min_confidence: 0.5
+
+api:
+  workers: 32
+  cache_dir: data/api_cache
+
+paths:
+  seeds: data/interim/seeds.jsonl
+  constrained_prompts: data/interim/constrained_prompts.jsonl
+  flips: data/interim/flips.jsonl
+  responses: data/interim/responses.jsonl
+  judgments: data/interim/judgments.jsonl
+  dpo: data/dpo.jsonl
+
+export:
+  mode: n_plus_1
+  original_pair_strategy: best_recovery
